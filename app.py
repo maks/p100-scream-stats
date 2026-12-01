@@ -66,7 +66,7 @@ def sample_loop(url):
 
 
 def rate(samples, num_key, den_key):
-    """delta(num) / delta(den) over the window; None if nothing changed."""
+    """delta(num) / delta(den) over the window; 0.0 when nothing changed (idle)."""
     if len(samples) < 2:
         return None
     t0, c0 = samples[0]
@@ -74,7 +74,7 @@ def rate(samples, num_key, den_key):
     d_num = c1.get(num_key, 0) - c0.get(num_key, 0)
     d_den = c1.get(den_key, 0) - c0.get(den_key, 0)
     if d_den <= 0 or d_num <= 0:
-        return None
+        return 0.0  # engine idle: current rate is 0, not unknown
     return d_num / d_den
 
 
