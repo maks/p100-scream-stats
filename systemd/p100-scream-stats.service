@@ -1,0 +1,15 @@
+[Unit]
+Description=P100 Scream Stats - live generation/prefill t/s dashboard for the ink2 engine
+Documentation=https://github.com/Megla123/Scream-P100
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/home/maks/work/p100-scream-stats
+ExecStart=/usr/bin/python3 /home/maks/work/p100-scream-stats/app.py --port 9090 --metrics http://127.0.0.1:8080/metrics
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=default.target

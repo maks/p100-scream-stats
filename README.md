@@ -22,3 +22,17 @@ python3 app.py [--port 9090] [--metrics http://127.0.0.1:8080/metrics]
 ```
 
 Then open http://127.0.0.1:9090/ (page refreshes every second).
+
+## systemd service
+
+The app can run as a user service that starts on boot:
+
+```sh
+mkdir -p ~/.config/systemd/user
+# copy the unit from systemd/p100-scream-stats.service
+systemctl --user daemon-reload
+systemctl --user enable --now p100-scream-stats.service
+loginctl enable-linger "$USER"   # start without an active login session
+```
+
+The unit lives in `systemd/p100-scream-stats.service`. Logs: `journalctl --user -u p100-scream-stats.service`.
