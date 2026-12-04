@@ -11,6 +11,7 @@ serves a small auto-refreshing page.
 - Totals: prompt tokens, cached tokens, predicted tokens, drafted/accepted,
   loop turns/dropped
 - 10-minute rolling graph of generation and prefill t/s
+- System stats: CPU %, RAM used/total, GPU %, GPU VRAM used/total (via /proc and nvidia-smi)
 - JSON API: `/api/stats` and `/api/history`
 
 ## Run
